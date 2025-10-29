@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
 import LinesPage from "./pages/LinesPage";
 import StationsPage from "./pages/StationsPage";
 import HomePage from "./pages/HomePage";
+import AboutPage from "./pages/AboutPage";
 
 export default function App() {
   return (
@@ -10,10 +11,12 @@ export default function App() {
         <Link to="/" style={{ marginRight: 12 }}>RuhMetro</Link>
         <Link to="/lines">Lines</Link>
         <Link to="/stations">Station</Link>
+        <Link to="/about">About</Link>
       </nav>
 
       <Routes>
         <Route path="/" element={<HomePage />} />
+        <Route path="/about" element={<AboutPage />} />
         <Route path="/lines" element={<LinesPage />} />
         <Route path="*" element={<div style={{ padding: 16 }}>404</div>} />
         <Route path="/stations" element={<StationsPage />} />
