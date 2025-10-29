@@ -3,7 +3,7 @@ import LinesPage from "./pages/LinesPage";
 import StationsPage from "./pages/StationsPage";
 import HomePage from "./pages/HomePage";
 import AboutPage from "./pages/AboutPage";
-
+import LineStationsPage from "./pages/LineStationPage";
 export default function App() {
   return (
     <BrowserRouter>
@@ -20,6 +20,7 @@ export default function App() {
         <Route path="/lines" element={<LinesPage />} />
         <Route path="*" element={<div style={{ padding: 16 }}>404</div>} />
         <Route path="/stations" element={<StationsPage />} />
+        <Route path="/lines/:lineId/stations" element={<LineStationsPage />} />
       </Routes>
     </BrowserRouter>
   );

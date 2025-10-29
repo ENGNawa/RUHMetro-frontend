@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { getLines } from "../../utilities/api";
+import { Link } from "react-router-dom";
 import "./style.css"
 
 export default function LinesPage() {
@@ -24,7 +25,11 @@ export default function LinesPage() {
             {error && <div className="error">{error}</div>}
             <ul className="lines-list">
                 {lines.map((l) => (
-                    <li key={l.id}>{l.name}</li>
+                    <li key={l.id}>
+                        <Link to={`/lines/${l.id}/stations`}>
+                            {l.name} ({l.code})
+                        </Link>
+                    </li>
                 ))}
             </ul>
         </section>
