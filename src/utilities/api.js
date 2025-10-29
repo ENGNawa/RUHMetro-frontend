@@ -15,3 +15,8 @@ export const getNearestStation = async (lat, lng, limit = 1) => {
     if (!res.ok) throw new Error("Failed to fetch nearest station");
     return res.json();
 };
+export const getStationsByLine = async (lineId) => {
+    const res = await fetch(`${BASE_URL}/lines/${lineId}/stations/`);
+    if (!res.ok) throw new Error('Failed to fetch line stations');
+    return res.json();
+};
