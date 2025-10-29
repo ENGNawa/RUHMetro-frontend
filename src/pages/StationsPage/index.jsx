@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { getStations, getNearestStation, getStationsByLine, getLines } from "../../utilities/api";
+import { Link } from "react-router-dom";
 
 export default function StationsPage() {
     const [stations, setStations] = useState([]);
@@ -14,7 +15,7 @@ export default function StationsPage() {
                 const data = await getStations();
                 setStations(data);
             } catch (e) {
-                setError("تعذر جلب المحطات");
+                setError("Error");
                 console.error(e);
             }
         })();
@@ -121,7 +122,9 @@ export default function StationsPage() {
 
             <ul style={{ marginTop: 12 }}>
                 {stations.map((s) => (
-                    <li key={s.id}>{s.name}</li>
+                    <li key={s.id}>
+                        <Link to={`/stations/${s.id}`}>{s.name}</Link>
+                    </li>
                 ))}
             </ul>
         </section>

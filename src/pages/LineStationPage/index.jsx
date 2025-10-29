@@ -47,10 +47,12 @@ export default function LineStationsPage() {
             ) : (
                 <ul style={{ marginTop: 12 }}>
                     {stations.map((s) => (
-                        <li key={s.id}>{s.name}</li>
+                        <li key={s.id}>
+                            <Link to={`/stations/${s.id}`}>{s.name}</Link></li>
                     ))}
                 </ul>
-            )}
-        </section>
+            )
+            }
+        </section >
     );
 }
