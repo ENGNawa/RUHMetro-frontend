@@ -1,0 +1,39 @@
+.home-wrap {
+    padding: 24px;
+    text-align: center;
+    font-family: "Poppins", sans-serif;
+}
+
+.home-title {
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin: 8px 0 4px;
+    color: #020915;
+}
+
+.home-tagline {
+    color: #717882;
+    margin-bottom: 20px;
+}
+
+.home-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 10px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    border: 1px solid #D4D9E2;
+    background: #F7F8FA;
+    color: #020915;
+    font-weight: 600;
+}
+
+.btn:hover {
+    background: #E4E1DB;
+}

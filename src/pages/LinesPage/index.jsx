@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { getLines } from "../../utilities/api";
+import "./style.css"
 
 export default function LinesPage() {
     const [lines, setLines] = useState([]);
