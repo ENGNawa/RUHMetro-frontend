@@ -20,15 +20,21 @@ export async function registerUser(payload) {
     return res.json();
 }
 
-export async function loginUser(payload) {
+export async function loginUser({ username, password }) {
     const res = await fetch(`${AUTH_BASE}/auth/login/`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({ username, password }),
     });
-    const data = await res.json();
-    if (data.access) setTokens({ access: data.access, refresh: data.refresh });
-    return data;
+
+    let data = {};
+    try { data = await res.json(); } catch { }
+
+    if (res.ok && data.access) {
+        setTokens({ access: data.access, refresh: data.refresh });
+    }
+
+    return { ok: res.ok, ...data };
 }
 
 export async function refreshAccessToken() {

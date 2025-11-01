@@ -9,11 +9,14 @@ export default function LoginPage() {
 
     async function handleSubmit(e) {
         e.preventDefault();
-        try {
-            await loginUser(username, password);
+        setError("");
+
+        const result = await loginUser({ username, password });
+
+        if (result.ok && result.access) {
             alert("Login successful!");
-            window.location.href = "/"; // يرجع للصفحة الرئيسية
-        } catch (err) {
+            window.location.href = "/"; // أو navigate("/")
+        } else {
             setError("Invalid credentials");
         }
     }
