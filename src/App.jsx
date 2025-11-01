@@ -7,9 +7,12 @@ import LineStationsPage from "./pages/LineStationPage";
 import StationDetailPage from "./pages/StationDetailPage";
 import LoginPage from "./pages/AuthPage/LoginPage.jsx";
 import RegisterPage from "./pages/AuthPage/RegisterPage.jsx";
+import Header from "./components/Header";
 export default function App() {
   return (
     <BrowserRouter>
+      <Header />
+
       <nav style={{ padding: 12, borderBottom: "1px solid #eee" }}>
         <Link to="/" style={{ marginRight: 12 }}>RuhMetro</Link>
         <Link to="/lines">Lines</Link>
