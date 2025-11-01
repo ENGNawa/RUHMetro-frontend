@@ -5,6 +5,8 @@ import HomePage from "./pages/HomePage";
 import AboutPage from "./pages/AboutPage";
 import LineStationsPage from "./pages/LineStationPage";
 import StationDetailPage from "./pages/StationDetailPage";
+import LoginPage from "./pages/AuthPage/LoginPage.jsx";
+import RegisterPage from "./pages/AuthPage/RegisterPage.jsx";
 export default function App() {
   return (
     <BrowserRouter>
@@ -16,6 +18,8 @@ export default function App() {
       </nav>
 
       <Routes>
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
         <Route path="/" element={<HomePage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/lines" element={<LinesPage />} />
