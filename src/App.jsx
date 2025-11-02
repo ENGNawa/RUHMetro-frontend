@@ -13,6 +13,7 @@ import CategoryDetailPage from "./pages/CategoryDetailPage";
 import PlacesPage from "./pages/PlacesPage";
 import "leaflet/dist/leaflet.css";
 import AddPlacePage from "./pages/PlacesPage/add";
+import PlaceDetailPage from "./pages/PlacesPage/detail";
 export default function App() {
   return (
     <BrowserRouter>
@@ -32,6 +33,7 @@ export default function App() {
         <Route path="/categories/:id" element={<CategoryDetailPage />} />
         <Route path="/places" element={<PlacesPage />} />
         <Route path="/places/add" element={<AddPlacePage />} />
+        <Route path="/places/:id" element={<PlaceDetailPage />} />
       </Routes>
     </BrowserRouter>
   );

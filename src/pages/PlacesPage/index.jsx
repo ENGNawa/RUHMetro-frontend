@@ -72,7 +72,9 @@ export default function PlacesPage() {
                 <ul className="places-list">
                     {places.map((p) => (
                         <li key={p.id} className="places-item">
-                            {p.name}
+                            <Link to={`/places/${p.id}`} className="place-link">
+                                {p.name}
+                            </Link>
                             {p.category_name ? ` — ${p.category_name}` : ""}
                             {p.distance_km != null ? ` — ${Number(p.distance_km).toFixed(1)} km` : ""}
                         </li>
