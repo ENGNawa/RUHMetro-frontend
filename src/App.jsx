@@ -8,17 +8,15 @@ import StationDetailPage from "./pages/StationDetailPage";
 import LoginPage from "./pages/AuthPage/LoginPage.jsx";
 import RegisterPage from "./pages/AuthPage/RegisterPage.jsx";
 import Header from "./components/Header";
+import CategoriesPage from "./pages/CategoriesPage";
+import CategoryDetailPage from "./pages/CategoryDetailPage";
+import PlacesPage from "./pages/PlacesPage";
+import "leaflet/dist/leaflet.css";
+import AddPlacePage from "./pages/PlacesPage/add";
 export default function App() {
   return (
     <BrowserRouter>
       <Header />
-
-      <nav style={{ padding: 12, borderBottom: "1px solid #eee" }}>
-        <Link to="/" style={{ marginRight: 12 }}>RuhMetro</Link>
-        <Link to="/lines">Lines</Link>
-        <Link to="/stations">Station</Link>
-        <Link to="/about">About</Link>
-      </nav>
 
       <Routes>
         <Route path="/login" element={<LoginPage />} />
@@ -30,6 +28,10 @@ export default function App() {
         <Route path="/stations" element={<StationsPage />} />
         <Route path="/lines/:lineId/stations" element={<LineStationsPage />} />
         <Route path="/stations/:stationId" element={<StationDetailPage />} />
+        <Route path="/categories" element={<CategoriesPage />} />
+        <Route path="/categories/:id" element={<CategoryDetailPage />} />
+        <Route path="/places" element={<PlacesPage />} />
+        <Route path="/places/add" element={<AddPlacePage />} />
       </Routes>
     </BrowserRouter>
   );
