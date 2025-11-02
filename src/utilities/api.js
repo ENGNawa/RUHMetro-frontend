@@ -74,3 +74,46 @@ export const deleteStation = async (id, authFetch) => {
     if (!res.ok) throw new Error("Failed to delete station");
     return true;
 };
+export const getCategories = async () => {
+    const res = await fetch(`${BASE_URL}/categories/`);
+    if (!res.ok) throw new Error("Failed to fetch categories");
+    return res.json();
+};
+
+export const getCategory = async (id) => {
+    const res = await fetch(`${BASE_URL}/categories/${id}/`);
+    if (!res.ok) throw new Error("Failed to fetch category");
+    return res.json();
+};
+// I saw the idea of URLSearchParams online and i made simple version here
+// source examples:
+// https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams
+// https://stackoverflow.com/a/1714899
+
+function makeQuery(params = {}) {
+    const searchParams = new URLSearchParams();
+    Object.keys(params).forEach(key => {
+        const value = params[key];
+        if (value !== undefined && value !== "" && value !== null) {
+            searchParams.append(key, value);
+        }
+    });
+    return "?" + searchParams.toString();
+}
+export const getPlaces = async (params = {}) => {
+    const qs = makeQuery(params);
+    const res = await fetch(`${BASE_URL}/places/${qs}`);
+    if (!res.ok) throw new Error("Failed to fetch places");
+    return res.json();
+};
+
+export const createPlace = async (payload) => {
+    const res = await authFetch(`${BASE_URL}/places/`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+    });
+
+    if (!res.ok) throw new Error("Failed to create place");
+    return res.json();
+};
