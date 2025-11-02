@@ -100,19 +100,19 @@ export default function LinesPage() {
             <ul className="lines-list">
                 {lines.map((l) => (
                     <li key={l.id} className="line-row">
-                        <Link to={/lines/${l.id} /stations} className="line-link">
-                        {l.name} ({l.code})
-                    </Link>
+                        <Link to={`/lines/${l.id} /stations`} className="line-link">
+                            {l.name} ({l.code})
+                        </Link>
 
-            { isAdmin && (
-                        <span className="line-actions">
-                            <button onClick={() => { setEditing(l); setShowForm(true); }}>Edit</button>
-                            <button onClick={() => handleDelete(l.id)}>Delete</button>
-                        </span>
-                    )}
-            </li>
-        ))}
-        </ul>
-    </section >
-  );
+                        {isAdmin && (
+                            <span className="line-actions">
+                                <button onClick={() => { setEditing(l); setShowForm(true); }}>Edit</button>
+                                <button onClick={() => handleDelete(l.id)}>Delete</button>
+                            </span>
+                        )}
+                    </li>
+                ))}
+            </ul>
+        </section >
+    );
 }

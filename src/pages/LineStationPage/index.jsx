@@ -13,42 +13,42 @@ export default function LineStationsPage() {
         (async () => {
             try {
                 setLoading(true);
+                setError("");
                 const allLines = await getLines();
                 const found = allLines.find((l) => String(l.id) === String(lineId)) || null;
                 setLine(found);
-
                 const data = await getStationsByLine(Number(lineId));
-                setStations(data);
-            } catch (e) {
-                console.error(e);
-                setError("Error ");
+                setStations(Array.isArray(data) ? data : []);
+            } catch {
+                setError("Failed to load this line and its stations");
             } finally {
                 setLoading(false);
             }
         })();
     }, [lineId]);
 
-    if (loading) return <section style={{ padding: 16 }}>Loading…</section>;
+    if (loading) return <section className="ls-page"><div className="ls-loading">Loading…</div></section>;
 
     return (
-        <section style={{ padding: 16 }}>
-            <div style={{ marginBottom: 8 }}>
-                <Link to="/lines">← Back to Lines</Link>
+        <section className="ls-page">
+            <div className="ls-head">
+                <Link to="/lines" className="ls-back">← Back to Lines</Link>
             </div>
 
-            <h1>
-                {`line ? ${line.name} (${line.code}) : Line #${lineId}`} – Stations
+            <h1 className="ls-title">
+                {line ? `${line.name} (${line.code})` : `Line #${lineId}`} – Stations
             </h1>
 
-            {error && <div style={{ color: "crimson", marginTop: 8 }}>{error}</div>}
+            {error && <div className="ls-error">{error}</div>}
 
             {stations.length === 0 ? (
-                <p style={{ marginTop: 12 }}>No stations for this line yet.</p>
+                <p className="ls-empty">No stations for this line yet.</p>
             ) : (
-                <ul style={{ marginTop: 12 }}>
+                <ul className="ls-list">
                     {stations.map((s) => (
-                        <li key={s.id}>
-                            <Link to={`/stations/${s.id}`}>{s.name}</Link></li>
+                        <li key={s.id} className="ls-item">
+                            <Link to={`/stations/${s.id}`} className="ls-link">{s.name}</Link>
+                        </li>
                     ))}
                 </ul>
             )
