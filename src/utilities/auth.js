@@ -52,33 +52,30 @@ export async function refreshAccessToken() {
 
 export function logoutUser() { clearTokens(); }
 
-
 export async function authFetch(url, options = {}) {
     let token = getAccessToken();
-    const withAuth = {
-        ...options,
-        headers: {
-            "Content-Type": "application/json",
-            ...(options.headers || {}),
-            ...(token ? {
-                Authorization: `Bearer ${token}`
-            } : {}),
-        },
+
+    const isForm = options?.body instanceof FormData;
+
+    const headers = {
+        ...(options.headers || {}),
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
     };
+    if (!isForm && !headers["Content-Type"]) {
+        headers["Content-Type"] = "application/json";
+    }
 
-    let res = await fetch(url, withAuth);
-
+    let res = await fetch(url, { ...options, headers });
 
     if (res.status === 401) {
         try {
             const refreshed = await refreshAccessToken();
             if (refreshed?.access) {
                 token = refreshed.access;
-                const retry = await fetch(url, {
-                    ...withAuth,
-                    headers: { ...withAuth.headers, Authorization: `Bearer ${token}` },
-                });
-                res = retry;
+                const retryHeaders = {
+                    ...headers, Authorization: `Bearer ${token}`
+                };
+                res = await fetch(url, { ...options, headers: retryHeaders });
             }
         } catch (e) {
             clearTokens();
