@@ -14,6 +14,11 @@ import PlacesPage from "./pages/PlacesPage";
 import "leaflet/dist/leaflet.css";
 import AddPlacePage from "./pages/PlacesPage/add";
 import PlaceDetailPage from "./pages/PlacesPage/detail";
+import PostsPage from "./pages/PostsPage/index";
+import PostDetailPage from "./pages/PostsPage/detail";
+import AddPostPage from "./pages/PostsPage/add";
+import ExploreFeed from "./pages/ExplorePage/ExploreFeed";
+import ExploreDetail from "./pages/ExplorePage/ExploreDetailPage";
 export default function App() {
   return (
     <BrowserRouter>
@@ -34,6 +39,12 @@ export default function App() {
         <Route path="/places" element={<PlacesPage />} />
         <Route path="/places/add" element={<AddPlacePage />} />
         <Route path="/places/:id" element={<PlaceDetailPage />} />
+        <Route path="/posts" element={<PostsPage />} />
+        <Route path="/posts/add" element={<AddPostPage />} />
+        <Route path="/posts/:id" element={<PostDetailPage />} />
+        <Route path="/explore" element={<ExploreFeed />} />
+        <Route path="/explore/:id" element={<ExploreDetail />} />
+
       </Routes>
     </BrowserRouter>
   );
