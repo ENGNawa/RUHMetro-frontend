@@ -1,17 +1,47 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { createPost } from "../../utilities/posts";
+import { getPlaces, getStations, getNearestStation } from "../../utilities/api";
 
 export default function AddPostPage() {
     const nav = useNavigate();
     const [title, setTitle] = useState("");
     const [body, setBody] = useState("");
-    const [station, setStation] = useState("");
     const [place, setPlace] = useState("");
+    const [station, setStation] = useState("");
     const [image, setImage] = useState(null);
     const [rating, setRating] = useState("");
     const [saving, setSaving] = useState(false);
     const [err, setErr] = useState("");
+
+    const [places, setPlaces] = useState([]);
+    const [stations, setStations] = useState([]);
+
+    useEffect(() => {
+        (async () => {
+            try {
+                const p = await getPlaces();
+                const s = await getStations();
+                setPlaces(Array.isArray(p) ? p : []);
+                setStations(Array.isArray(s) ? s : []);
+            } catch {
+                setErr("Failed to load data");
+            }
+        })();
+    }, []);
+
+    async function handlePlaceChange(placeId) {
+        setPlace(placeId);
+        setStation("");
+
+        const selected = places.find(p => p.id == placeId);
+        if (selected?.lat && selected?.lng) {
+            const nearest = await getNearestStation(selected.lat, selected.lng, 1);
+            if (nearest?.[0]?.id) {
+                setStation(nearest[0].id);
+            }
+        }
+    }
 
     async function handleSubmit(e) {
         e.preventDefault();
@@ -42,7 +72,7 @@ export default function AddPostPage() {
             }
 
             nav("/posts");
-        } catch (e) {
+        } catch {
             setErr("Failed to create post");
         } finally {
             setSaving(false);
@@ -69,17 +99,25 @@ export default function AddPostPage() {
                     required
                 ></textarea>
 
-                <input
-                    placeholder="Station ID (optional)"
-                    value={station}
-                    onChange={(e) => setStation(e.target.value)}
-                />
+                <label>Place</label>
+                <select value={place} onChange={(e) => handlePlaceChange(e.target.value)}>
+                    <option value="">Select a place</option>
+                    {places.map((p) => (
+                        <option key={p.id} value={p.id}>
+                            {p.name}
+                        </option>
+                    ))}
+                </select>
 
-                <input
-                    placeholder="Place ID (optional)"
-                    value={place}
-                    onChange={(e) => setPlace(e.target.value)}
-                />
+                <label>Nearest Station</label>
+                <select value={station} onChange={(e) => setStation(e.target.value)}>
+                    <option value="">Select station</option>
+                    {stations.map((s) => (
+                        <option key={s.id} value={s.id}>
+                            {s.name} ({s.code})
+                        </option>
+                    ))}
+                </select>
 
                 <label>Image (optional)</label>
                 <input type="file" onChange={(e) => setImage(e.target.files[0])} />

@@ -75,10 +75,11 @@ button {
   padding: 8px 12px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--line);
-  background: #112219;
+  background: #6ba988;
   color: var(--text);
   transition: filter .15s ease;
 }
+
 
 .btn:hover {
   filter: brightness(1.06);
@@ -90,8 +91,8 @@ button {
 }
 
 .btn.danger {
-  background: #2a1414;
-  border-color: #5b2b2b;
+  background: #2b685c;
+  border-color: #19765a;
   color: #ffd7d7;
 }
 
@@ -302,4 +303,22 @@ textarea::placeholder {
 
 .loading {
   opacity: .85;
+}
+
+.leaflet-map,
+.leaflet-container {
+  pointer-events: auto;
+  cursor: crosshair;
+}
+
+.map-wrap {
+  position: relative;
+}
+
+.map-wrap .leaflet-control-container {
+  z-index: 10;
+}
+
+.map-wrap .overlay {
+  pointer-events: none;
 }

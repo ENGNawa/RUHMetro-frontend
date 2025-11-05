@@ -1,4 +1,3 @@
-// src/utilities/explore.js
 import { authFetch } from "./auth";
 const BASE_URL = "http://localhost:8000/api";
 

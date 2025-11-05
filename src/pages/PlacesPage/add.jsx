@@ -1,17 +1,18 @@
 import { useEffect, useState, useMemo } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { MapContainer, TileLayer, Marker, useMapEvents } from "react-leaflet";
 import { getCategories, getStations, getNearestStation, createPlace } from "../../utilities/api";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import "leaflet/dist/leaflet.css";
 
-function LocationPicker({ onPick }) {
-    const [pos, setPos] = useState(null);
+function ClickCatcher({ onPick }) {
     useMapEvents({
         click(e) {
-            setPos(e.latlng);
-            onPick(e.latlng);
+            const lat = Number(e.latlng.lat.toFixed(7));
+            const lng = Number(e.latlng.lng.toFixed(7));
+            onPick({ lat, lng });
         },
     });
-    return pos ? <Marker position={pos} /> : null;
+    return null;
 }
 
 export default function AddPlacePage() {
@@ -21,6 +22,7 @@ export default function AddPlacePage() {
 
     const [categories, setCategories] = useState([]);
     const [stations, setStations] = useState([]);
+
     const [form, setForm] = useState({
         name: "",
         description: "",
@@ -29,6 +31,8 @@ export default function AddPlacePage() {
         latitude: "",
         longitude: "",
     });
+
+    const [mapPos, setMapPos] = useState(null);
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState("");
 
@@ -50,10 +54,9 @@ export default function AddPlacePage() {
         })();
     }, []);
 
-    function onMapPick(latlng) {
-        const latitude = Number(latlng.lat.toFixed(7));
-        const longitude = Number(latlng.lng.toFixed(7));
-        setForm(f => ({ ...f, latitude, longitude }));
+    function onMapPick(p) {
+        setMapPos([p.lat, p.lng]);
+        setForm(f => ({ ...f, latitude: p.lat, longitude: p.lng }));
     }
 
     async function handleUseNearest() {
@@ -63,7 +66,7 @@ export default function AddPlacePage() {
                 setError("Select a point on the map first");
                 return;
             }
-            const arr = await getNearestStation(form.latitude, form.longitude, 1);
+            const arr = await getNearestStation(Number(form.latitude), Number(form.longitude), 1);
             const nearest = Array.isArray(arr) ? arr[0] : arr;
             if (nearest?.id) {
                 setForm(f => ({ ...f, station: String(nearest.id) }));
@@ -95,8 +98,8 @@ export default function AddPlacePage() {
             };
             await createPlace(payload);
             nav("/places");
-        } catch (e) {
-            setError(e.message || "Failed to save");
+        } catch (e2) {
+            setError(e2.message || "Failed to save");
         } finally {
             setSaving(false);
         }
@@ -159,13 +162,22 @@ export default function AddPlacePage() {
 
                 <div className="map-wrap">
                     <p className="muted">Pick location on map</p>
-                    <MapContainer center={[24.7136, 46.6753]} zoom={12} className="leaflet-map">
+
+                    <MapContainer
+                        center={[24.7136, 46.6753]}
+                        zoom={12}
+                        className="leaflet-map"
+                        scrollWheelZoom={true}
+                        style={{ height: 380, width: "100%" }}
+                    >
                         <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
-                        <LocationPicker onPick={onMapPick} />
+                        <ClickCatcher onPick={onMapPick} />
+                        {mapPos && <Marker position={mapPos} />}
                     </MapContainer>
+
                     <small className="coords">
                         {form.latitude && form.longitude
-                            ? `lat : ${Number(form.latitude).toFixed(7)}, lng: ${Number(form.longitude).toFixed(7)}`
+                            ? `lat: ${Number(form.latitude).toFixed(7)}, lng: ${Number(form.longitude).toFixed(7)}`
                             : "No point selected"}
                     </small>
                 </div>

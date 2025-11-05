@@ -1,33 +1,42 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { getPlaces, getCategories } from "../../utilities/api";
+import { getPlaces, getCategories, getStations } from "../../utilities/api";
 
 export default function PlacesPage() {
     const [sp, setSp] = useSearchParams();
+
     const [cat, setCat] = useState(() => sp.get("category_id") || "");
+    const [station, setStation] = useState(() => sp.get("station_id") || "");
+
     const [places, setPlaces] = useState([]);
     const [categories, setCategories] = useState([]);
+    const [stations, setStations] = useState([]);
+
     const [loading, setLoading] = useState(true);
     const [err, setErr] = useState("");
 
     const params = useMemo(() => {
         const p = {};
         if (cat) p.category_id = cat;
+        if (station) p.station_id = station;
         return p;
-    }, [cat]);
+    }, [cat, station]);
 
     useEffect(() => {
         (async () => {
             try {
-                const cats = await getCategories();
+                const [cats, sts] = await Promise.all([getCategories(), getStations()]);
                 setCategories(Array.isArray(cats) ? cats : []);
+                setStations(Array.isArray(sts) ? sts : []);
             } catch { }
         })();
     }, []);
 
     useEffect(() => {
-        if (cat) setSp({ category_id: String(cat) }, { replace: true });
-        else setSp({}, { replace: true });
+        const query = {};
+        if (cat) query.category_id = String(cat);
+        if (station) query.station_id = String(station);
+        setSp(query, { replace: true });
 
         (async () => {
             try {
@@ -41,7 +50,13 @@ export default function PlacesPage() {
                 setLoading(false);
             }
         })();
-    }, [cat, params, setSp]);
+    }, [cat, station, params, setSp]);
+
+    function resetFilters() {
+        setCat("");
+        setStation("");
+        setSp({}, { replace: true });
+    }
 
     return (
         <section className="places-page">
@@ -60,7 +75,20 @@ export default function PlacesPage() {
                         ))}
                     </select>
                 </label>
-                <button className="btn-reset" onClick={() => setCat("")}>Reset</button>
+
+                <label>
+                    Station:
+                    <select value={station} onChange={(e) => setStation(e.target.value)}>
+                        <option value="">All</option>
+                        {stations.map((s) => (
+                            <option key={s.id} value={s.id}>
+                                {s.name} ({s.code})
+                            </option>
+                        ))}
+                    </select>
+                </label>
+
+                <button className="btn-reset" onClick={resetFilters}>Reset</button>
             </div>
 
             {loading && <p className="loading">Loading…</p>}

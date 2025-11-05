@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Link, useLocation } from "react-router-dom";
 import LinesPage from "./pages/LinesPage";
 import StationsPage from "./pages/StationsPage";
 import HomePage from "./pages/HomePage";
@@ -19,16 +19,21 @@ import PostDetailPage from "./pages/PostsPage/detail";
 import AddPostPage from "./pages/PostsPage/add";
 import ExploreFeed from "./pages/ExplorePage/ExploreFeed";
 import ExploreDetail from "./pages/ExplorePage/ExploreDetailPage";
+import WelcomePage from "./pages/WelcomePage";
 import "./App.css";
 export default function App() {
+  const location = useLocation();
+  const hideHeader = location.pathname === "/";
+
   return (
-    <BrowserRouter>
-      <Header />
+    <>
+      {!hideHeader && <Header />}
 
       <Routes>
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
-        <Route path="/" element={<HomePage />} />
+        <Route path="/" element={<WelcomePage />} />
+        <Route path="/home" element={<HomePage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/lines" element={<LinesPage />} />
         <Route path="*" element={<div style={{ padding: 16 }}>404</div>} />
@@ -47,6 +52,6 @@ export default function App() {
         <Route path="/explore/:id" element={<ExploreDetail />} />
 
       </Routes>
-    </BrowserRouter>
+    </>
   );
 }

@@ -1,0 +1,120 @@
+.welcome-wrap {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: url("../../assets/RUH_METRO.jpg") center/cover no-repeat;
+    position: relative;
+    font-family: "Tajawal", sans-serif;
+}
+
+.welcome-wrap::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(26, 35, 32, 0.65);
+    backdrop-filter: blur(1px);
+}
+
+.welcome-wrap * {
+    position: relative;
+    z-index: 2;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.content {
+    position: relative;
+    text-align: center;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.welcome-logo {
+    width: 95px;
+    margin-bottom: 12px;
+}
+
+.title {
+    font-size: 40px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.subtitle {
+    font-size: 15px;
+    opacity: .85;
+    margin-bottom: 28px;
+}
+
+.start-btn {
+    display: inline-block;
+    background: #0C3B2E;
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    text-decoration: none;
+    transition: .25s;
+}
+
+.start-btn:hover {
+    background: #0f4938;
+}
+
+@keyframes logoIntro {
+    0% {
+        opacity: 0;
+        transform: translateY(20px) scale(0.75);
+    }
+
+    60% {
+        opacity: 1;
+        transform: translateY(-4px) scale(1.07);
+
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+
+    }
+}
+
+.welcome-logo {
+    width: 90px;
+    margin-bottom: 12px;
+    animation: logoIntro 1.8s ease-out forwards;
+
+}
+
+@keyframes buttonIntro {
+    0% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.90);
+    }
+
+    80% {
+        opacity: 1;
+        transform: translateY(-2px) scale(1.03);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.start-btn {
+    opacity: 0;
+    animation: buttonIntro 0.9s ease-out forwards;
+    animation-delay: 1.0s;
+}
