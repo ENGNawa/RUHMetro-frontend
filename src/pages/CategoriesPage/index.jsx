@@ -2,7 +2,32 @@ import { useEffect, useState } from "react";
 import { getCategories } from "../../utilities/api";
 import { authFetch } from "../../utilities/auth";
 import { Link } from "react-router-dom";
-
+import "./style.css";
+import bank from "../../assets/categories/bankIcon.png";
+import salon from "../../assets/categories/salon.png";
+import gym from "../../assets/categories/gym.png";
+import park from "../../assets/categories/park.png";
+import supermarket from "../../assets/categories/supermarket.png";
+import hospital from "../../assets/categories/hospital.png";
+import restaurant from "../../assets/categories/restaurant.png";
+import cafe from "../../assets/categories/coffee.png";
+import pharmacy from "../../assets/categories/pharm.png";
+import mall from "../../assets/categories/mall.png";
+const catIcons = {
+    BANK: bank,
+    SALON: salon,
+    GYM: gym,
+    PARK: park,
+    MARKET: supermarket,
+    HOSP: hospital,
+    REST: restaurant,
+    CAFE: cafe,
+    PHARM: pharmacy,
+    MALL: mall,
+};
+function getCatIcon(code) {
+    return catIcons[code?.toUpperCase()] || mall; // fallback
+}
 export default function CategoriesPage() {
     const [list, setList] = useState([]);
     const [me, setMe] = useState(null);
@@ -83,7 +108,12 @@ export default function CategoriesPage() {
             <ul className="cat-list">
                 {list.map((c) => (
                     <li key={c.id} className="cat-row">
-                        <span><Link to={`/categories/${c.id}`}>{c.name}</Link></span>
+
+                        <img src={getCatIcon(c.code)} alt={c.name} className="cat-icon" />
+                        <span>
+                            <Link to={`/categories/${c.id}`}>{c.name}</Link>
+                        </span>
+
                         {isAdmin && (
                             <span className="cat-actions">
                                 <button onClick={() => { setEditing(c); setShowForm(true); }}>Edit</button>
