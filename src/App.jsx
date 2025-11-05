@@ -19,6 +19,7 @@ import PostDetailPage from "./pages/PostsPage/detail";
 import AddPostPage from "./pages/PostsPage/add";
 import ExploreFeed from "./pages/ExplorePage/ExploreFeed";
 import ExploreDetail from "./pages/ExplorePage/ExploreDetailPage";
+import "./App.css";
 export default function App() {
   return (
     <BrowserRouter>
