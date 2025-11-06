@@ -1,16 +1,61 @@
-# React + Vite
+# Riyadh Metro — Frontend (React + Vite)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This is the frontend for the *Riyadh Metro* project.  
+It’s a responsive web app built with React that lets users explore metro lines, stations, nearby places, and community posts — all connected to the Django backend.  
+The goal was to create a clean, easy-to-use interface that works smoothly on both laptop and mobile screens.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Tech Stack
+- React (Vite)
+- React Router v6
+- HTML, CSS, and basic JavaScript
+- Fetch API for backend calls
+- JWT Authentication
+- Leaflet (used for map & location features)
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Backend Repository
+[Riyadh Metro Backend ](https://git.generalassemb.ly/nawaalqahtani/RUH-Metro-frontend)
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Routing Table
+
+*Main Routes*
+
+| Path | Page | Description |
+|------|------|-------------|
+| / | Welcome Page | Intro animation + "Get Started" |
+| /home | Home Page | Main dashboard with metro options |
+| /login | Login Page | Sign in using JWT |
+| /register | Register Page | Create a new account |
+| /lines | Lines Page | List of metro lines |
+| /lines/:lineId/stations | Line Stations | Stations belonging to a specific line |
+| /stations | Stations Page | All stations with filter and nearest station |
+| /stations/:stationId | Station Detail | Details about a specific station |
+| /categories | Categories Page | List of place categories |
+| /categories/:id | Category Detail | Places under that category |
+| /places | Places Page | Explore all places |
+| /places/add | Add Place | Add a new place (Auth) |
+| /places/:id | Place Detail | Details of a specific place |
+| /posts | Posts Page | List of community posts |
+| /posts/add | Add Post | Add a post (Auth) |
+| /posts/:id | Post Detail | Post details and comments |
+| /explore | Explore Feed | Main feed (posts + likes + comments) |
+| /explore/:id | Explore Detail | Single post detail view |
+| * | 404 Page | Not found |
+
+---
+
+## IceBox Features
+
+- *Profile Page* — where users can see their posts, saved places, and info.  
+- *Notification System* — alerts about new posts, crowded stations, or updates.  
+- *AI Chatbot* — helps users with questions like “Which station should I stop at?” or “What’s near me right now?”.  
+- *Dark/Light Mode* — option for user theme preferences.  
+- *Search & Filters* — smarter explore section for posts and places.  
+- *Map Enhancements* — live route tracking and nearby attractions.  
+- *Multi-language Support (AR/EN)* — full bilingual interface in the future.  
+
