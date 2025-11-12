@@ -1,5 +1,6 @@
 import { authFetch } from "./auth";
-const BASE_URL = "http://localhost:8000/api";
+import { API_BASE } from "./config";
+const BASE_URL = API_BASE;
 
 const toQS = (params = {}) => {
     const sp = new URLSearchParams();

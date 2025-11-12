@@ -1,4 +1,5 @@
-const AUTH_BASE = "http://127.0.0.1:8000/api";
+import { API_BASE } from "./config";
+const AUTH_BASE = API_BASE;
 
 export function getAccessToken() { return localStorage.getItem("accessToken"); }
 export function getRefreshToken() { return localStorage.getItem("refreshToken"); }
@@ -54,9 +55,7 @@ export function logoutUser() { clearTokens(); }
 
 export async function authFetch(url, options = {}) {
     let token = getAccessToken();
-
     const isForm = options?.body instanceof FormData;
-
     const headers = {
         ...(options.headers || {}),
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
@@ -64,9 +63,7 @@ export async function authFetch(url, options = {}) {
     if (!isForm && !headers["Content-Type"]) {
         headers["Content-Type"] = "application/json";
     }
-
     let res = await fetch(url, { ...options, headers });
-
     if (res.status === 401) {
         try {
             const refreshed = await refreshAccessToken();
@@ -82,6 +79,5 @@ export async function authFetch(url, options = {}) {
             throw e;
         }
     }
-
     return res;
 }

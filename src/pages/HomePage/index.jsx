@@ -7,6 +7,7 @@ import MapModel from "../../components/MapModel";
 import { getNearestStations } from "../../utilities/stations";
 import { reverseGeocode } from "../../utilities/geocode";
 import "./style.css";
+import locIcon from "../../assets/loct2.png";
 
 function haversineKm(lat1, lon1, lat2, lon2) {
     const R = 6371, toRad = v => (v * Math.PI) / 180;
@@ -78,8 +79,8 @@ export default function HomePage() {
                     onSwap={handleSwap}
                 />
                 <button className="mobile-trip-btn" onClick={() => setDockOpen(!dockOpen)}>
+                    <img src={locIcon} alt="Trip" className="mobile-trip-icon" />
                 </button>
-
                 <div className="explore-area">
                     <div className="timeline-wrap">
                         <ExploreFeed className="feed--fluid" />

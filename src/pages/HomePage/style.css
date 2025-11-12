@@ -1,3 +1,13 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Tajawal:wght@400;700&display=swap');
+
+:root {
+    --font: 'Tajawal', 'Poppins', system-ui, sans-serif;
+}
+
+body {
+    font-family: var(--font);
+}
+
 .home-page .home-layout {
     display: flex;
     gap: 18px;
@@ -536,9 +546,20 @@
     cursor: pointer;
 }
 
-.mobile-trip-btn::before {
-    content: "📍";
-    line-height: 1;
+.mobile-trip-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* هنا نفس ألوانك/خلفيتك اللي تحبينها */
+}
+
+.mobile-trip-icon {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
 }
 
 @media (min-width: 769px) {

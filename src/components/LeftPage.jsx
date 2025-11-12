@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { getNearestStations } from "../utilities/stations";
 import { getExplore } from "../utilities/explore";
 import { Link } from "react-router-dom";
+import locIcon from "../assets/loct2.png";
 
 export default function LeftPage({ className = "",
     from, to, fromName, toName,
@@ -37,7 +38,6 @@ export default function LeftPage({ className = "",
             } finally { setLoadingNear(false); }
         })();
     }, [from?.lat, from?.lng]);
-
     useEffect(() => {
         (async () => {
             try {
@@ -75,7 +75,12 @@ export default function LeftPage({ className = "",
                         </div>
                         {nearestFrom && (
                             <div className="ld-sub">
-                                <span className="ld-pin" aria-hidden>📍</span>
+                                <img
+                                    src={locIcon}
+                                    alt=""
+                                    className="ld-pin"
+                                    style={{ width: 14, height: 14, objectFit: "contain", marginRight: 4 }}
+                                />
                                 {nearestFrom.name || `S:${nearestFrom.code}`} — {Number(nearestFrom.distance_km).toFixed(1)} km
                             </div>
                         )}
@@ -93,7 +98,12 @@ export default function LeftPage({ className = "",
 
                         {nearestTo && (
                             <div className="ld-sub">
-                                <span className="ld-pin" aria-hidden>📍</span>
+                                <img
+                                    src={locIcon}
+                                    alt=""
+                                    className="ld-pin"
+                                    style={{ width: 14, height: 14, objectFit: "contain", marginRight: 4 }}
+                                />
                                 {nearestTo.name || `S:${nearestTo.code}`} — {Number(nearestTo.distance_km).toFixed(1)} km
                             </div>
                         )}
